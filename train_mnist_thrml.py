@@ -8,8 +8,11 @@ from functools import partial
 from pathlib import Path
 from typing import Iterable, Tuple
 
-os.environ.setdefault("JAX_PLATFORM_NAME", "cpu")
+from env_helpers import ensure_cuda_shared_libs_visible
+
+os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
+ensure_cuda_shared_libs_visible()
 
 import equinox as eqx
 import jax
